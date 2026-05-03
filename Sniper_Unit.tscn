@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bhefggeldm0gh"]
+
+[ext_resource type="Texture2D" uid="uid://os5qfbyyo4x7" path="res://assets/Sniper/south.png" id="1_4bbtx"]
+[ext_resource type="Script" uid="uid://dfj6alqwv5fqm" path="res://SniperUnit.cs" id="1_47eby"]
+[ext_resource type="Texture2D" uid="uid://cmm821pyhcy1c" path="res://assets/Sniper/north.png" id="2_47eby"]
+[ext_resource type="Texture2D" uid="uid://byffpsou5u3db" path="res://assets/Sniper/west.png" id="3_fjnik"]
+[ext_resource type="Texture2D" uid="uid://bmcsxqkka8hk5" path="res://assets/Sniper/east.png" id="4_bmxvg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eya31"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4bbtx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_47eby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fjnik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bmxvg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57b78"]
+radius = 11.0
+height = 48.0
+
+[node name="Node2D" type="Node2D" unique_id=223914375]
+script = ExtResource("1_47eby")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=939574845]
+sprite_frames = SubResource("SpriteFrames_eya31")
+frame_progress = 0.16512956
+
+[node name="Area2D" type="Area2D" parent="." unique_id=234483869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1480141552]
+shape = SubResource("CapsuleShape2D_57b78")
+
+[node name="Timer" type="Timer" parent="." unique_id=1605163048]

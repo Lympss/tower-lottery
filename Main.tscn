@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bkg5uvajc7tbn"]
+
+[ext_resource type="Script" uid="uid://1rc1vjjj5pci" path="res://Main.cs" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://c4hmj7bo27m7y" path="res://BomblingUnit.tscn" id="3_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://bhefggeldm0gh" path="res://Sniper_Unit.tscn" id="3_r0du0"]
+
+[node name="Main" type="Node2D" unique_id=2052541344]
+script = ExtResource("1_glv2v")
+SniperScene = ExtResource("3_r0du0")
+
+[node name="Sniper" parent="." unique_id=223914375 instance=ExtResource("3_r0du0")]
+position = Vector2(1, -50)
+
+[node name="Waypoint 1" type="Marker2D" parent="." unique_id=1137901491]
+position = Vector2(86, 41)
+
+[node name="Waypoint 2" type="Marker2D" parent="." unique_id=13535269]
+position = Vector2(91, 205)
+
+[node name="Waypoint 3" type="Marker2D" parent="." unique_id=1693150380]
+position = Vector2(284, 204)
+
+[node name="Waypoint 4" type="Marker2D" parent="." unique_id=102279127]
+position = Vector2(285, 50)
+
+[node name="Bombling" parent="." unique_id=113194395 node_paths=PackedStringArray("Waypoint") instance=ExtResource("3_cm0pq")]
+position = Vector2(21, -2)
+Waypoint = [NodePath("../Waypoint 1"), NodePath("../Waypoint 2"), NodePath("../Waypoint 3"), NodePath("../Waypoint 4")]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c4hmj7bo27m7y"]
+
+[ext_resource type="Script" uid="uid://b66hcnwkeated" path="res://BomblingUnit.cs" id="1_cp88j"]
+[ext_resource type="Texture2D" uid="uid://b6j06v6hsfjrw" path="res://assets/Bombling/south.png" id="1_oaxsg"]
+[ext_resource type="Texture2D" uid="uid://bergcnwiaq3u0" path="res://assets/Bombling/east.png" id="2_cp88j"]
+[ext_resource type="Texture2D" uid="uid://cki688lmb7mr5" path="res://assets/Bombling/north.png" id="3_0uhgq"]
+[ext_resource type="Texture2D" uid="uid://bjpet36vkx0gf" path="res://assets/Bombling/west.png" id="4_o7sf5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oaxsg"]
+height = 44.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cp88j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oaxsg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cp88j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0uhgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o7sf5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bombling" type="CharacterBody2D" unique_id=113194395 node_paths=PackedStringArray("Waypoint")]
+slide_on_ceiling = false
+script = ExtResource("1_cp88j")
+Waypoint = [null, null, null, null]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=687862867]
+shape = SubResource("CapsuleShape2D_oaxsg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=69049136]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_cp88j")
